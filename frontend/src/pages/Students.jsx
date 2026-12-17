@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, AlertCircle, Search, Plus } from 'lucide-react';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+import { API_BASE_URL } from '../api';
 
 export default function Students() {
   const [rawRecords, setRawRecords] = useState([]);
@@ -63,7 +63,7 @@ export default function Students() {
       if (response.ok) {
         setRawRecords(prev => prev.filter(r => r.student_id !== studentId));
       }
-    } catch (error) {
+    } catch {
       alert("Server error while trying to delete.");
     }
   };
@@ -78,7 +78,7 @@ export default function Students() {
       if (response.ok) {
         setRawRecords(prev => prev.map(r => r.student_id === studentId ? { ...r, intervention_status: newStatus } : r));
       }
-    } catch (error) {
+    } catch {
       alert("Server error while updating status.");
     }
   };

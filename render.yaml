@@ -1,0 +1,16 @@
+# One-click deploy on Render: Dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: iadvisor-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/status
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      # Optional. Leave blank to use template emails (no AI, no cost).
+      # Free key: https://console.groq.com/keys
+      - key: AI_API_KEY
+        sync: false

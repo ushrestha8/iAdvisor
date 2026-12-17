@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+import { API_BASE_URL } from '../api';
 
 export default function Dashboard() {
   const [records, setRecords] = useState([]);
@@ -31,7 +31,6 @@ export default function Dashboard() {
   // --- Calculate V2 Analytics ---
   const totalRecords = records.length;
   const highRiskCount = records.filter(r => r.risk_label === 'High').length;
-  const lowRiskCount = records.filter(r => r.risk_label === 'Low').length;
   
   const globalAvgScore = totalRecords > 0 
     ? (records.reduce((acc, curr) => acc + (curr.average_score || 0), 0) / totalRecords).toFixed(1) 

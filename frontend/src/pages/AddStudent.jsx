@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+import { API_BASE_URL } from '../api';
 
 export default function AddStudent() {
   const navigate = useNavigate();
@@ -60,12 +60,14 @@ export default function AddStudent() {
       });
       const data = await response.json();
       if (response.ok) {
-        alert(data.message);
+        let msg = `${data.message} Added ${data.added}, updated ${data.updated}.`;
+        if (data.skipped?.length) msg += `\n\nSkipped (unsupported course): ${data.skipped.join(', ')}`;
+        alert(msg);
         navigate('/students'); 
       } else {
         alert("Upload failed: " + data.error);
       }
-    } catch (error) {
+    } catch {
       alert("Could not connect to the server.");
     } finally {
       setIsUploading(false);
@@ -97,9 +99,9 @@ export default function AddStudent() {
         alert(`Success! Predicted ${data.student.risk_label} Course Risk. Reason: ${data.student.risk_reason}`);
         navigate('/students'); 
       } else {
-        alert("Error saving course record.");
+        alert("Error saving course record: " + (data.error || "Unknown error"));
       }
-    } catch (error) {
+    } catch {
       alert("Could not connect to the backend server.");
     } finally {
       setIsLoading(false);
@@ -121,6 +123,9 @@ export default function AddStudent() {
           <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>
             Ensure your headers match the updated V2 format: 
             <code style={{backgroundColor: '#f1f5f9', padding: '2px 6px', borderRadius: '4px', marginLeft: '5px'}}>...average_score, assessments_submitted, total_possible_assessments, total_lms_clicks</code>.
+          </p>
+          <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>
+            No data handy? <a href={`${API_BASE_URL}/demo/sample.csv`} download style={{ color: '#CC0000', fontWeight: 600 }}>Download the sample roster</a> (fictional students), edit it if you like, and upload it here.
           </p>
         </div>
         <form onSubmit={handleBulkUpload} style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>

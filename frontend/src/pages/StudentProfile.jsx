@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+import { API_BASE_URL } from '../api';
 
 export default function StudentProfile() {
   const { id } = useParams(); 
@@ -12,6 +12,7 @@ export default function StudentProfile() {
 
   const [isGeneratingEmail, setIsGeneratingEmail] = useState(false);
   const [generatedEmail, setGeneratedEmail] = useState('');
+  const [emailNotice, setEmailNotice] = useState('');
   const [activeEmailCourse, setActiveEmailCourse] = useState(null);
 
   useEffect(() => {
@@ -39,6 +40,7 @@ export default function StudentProfile() {
   const handleGenerateCourseEmail = async (courseCode, primaryKeyId) => {
     setIsGeneratingEmail(true);
     setGeneratedEmail('');
+    setEmailNotice('');
     setActiveEmailCourse(courseCode);
     
     try {
@@ -46,9 +48,11 @@ export default function StudentProfile() {
         method: 'POST'
       });
       const data = await response.json();
-      if (response.ok) setGeneratedEmail(data.email);
-      else alert("Error generating email: " + (data.error || "Unknown error"));
-    } catch (err) {
+      if (response.ok) {
+        setGeneratedEmail(data.email);
+        setEmailNotice(data.notice || '');
+      } else alert("Error generating email: " + (data.error || "Unknown error"));
+    } catch {
       alert("Could not connect to the server.");
     } finally {
       setIsGeneratingEmail(false);
@@ -141,7 +145,7 @@ export default function StudentProfile() {
                     Peer Comparison
                   </span>
                   <span style={{ fontSize: '0.85rem', color: '#1e293b' }}>
-                    <strong>{course?.average_score || 0}%</strong> <span style={{ color: '#94a3b8' }}>vs</span> Avg: <strong>{course?.peer_avg_score ? `${course.peer_avg_score}%` : 'N/A'}</strong>
+                    <strong>{course?.average_score || 0}%</strong> <span style={{ color: '#94a3b8' }}>vs</span> Avg: <strong>{course?.peer_avg_score ? `${Number(course.peer_avg_score).toFixed(1)}%` : 'N/A'}</strong>
                   </span>
                 </div>
               </div>
@@ -200,7 +204,10 @@ export default function StudentProfile() {
               {/* Email Editor Box */}
               {generatedEmail && activeEmailCourse === course?.code_module && (
                 <div style={{ marginTop: '1rem', padding: '1rem', border: '1px solid var(--color-gray-300)', borderRadius: '6px', backgroundColor: '#f8fafc' }}>
-                  <h5 style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: 'var(--color-gray-800)' }}>Review AI Draft:</h5>
+                  <h5 style={{ margin: '0 0 0.75rem 0', fontSize: '0.9rem', color: 'var(--color-gray-800)' }}>{emailNotice ? 'Review Template Draft:' : 'Review AI Draft:'}</h5>
+                  {emailNotice && (
+                    <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.8rem', color: 'var(--color-gray-600)' }}>{emailNotice}</p>
+                  )}
                   <textarea 
                     value={generatedEmail} 
                     onChange={(e) => setGeneratedEmail(e.target.value)}
