@@ -2,8 +2,8 @@
 
 > Flags students who are at risk of failing a course *early*, explains **why**, and drafts a personalized outreach email for their advisor in one click.
 
-**[▶ Try the live demo](https://your-render-url.onrender.com)** · no sign-up, all students are fictional
-<!-- TODO: replace with your Render URL after deploying (see DEPLOY.md) -->
+**[▶ Try the live demo](https://iadvisor-demo.onrender.com)** · no sign-up, all students are fictional
+
 
 > The demo runs on a free server that sleeps when idle, so the first visit can take about a minute to load.
 
