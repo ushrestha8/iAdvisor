@@ -123,5 +123,9 @@ To put your own copy online for free, see [DEPLOY.md](DEPLOY.md).
 
 ## Author
 
+Designed and built end to end by **Utsav Shrestha**: data pipeline and feature engineering, Random Forest model, Flask API, React dashboard, and LLM email drafting.
+
+Research mentor: Dr. Arup Ghosh, Human-Technology Interaction Research (HTIR) Lab, Jacksonville State University. Presented at a university Student symposium with Nala Caldwell.
+
 **Utsav Shrestha** · CS (Data Science), Jacksonville State University
-[LinkedIn](https://www.linkedin.com/in/ushrestha8) 
+[LinkedIn](https://www.linkedin.com/in/ushrestha8)
