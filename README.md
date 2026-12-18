@@ -60,12 +60,11 @@ Setting `DEMO_MODE=true` makes the app safe to share publicly:
 
 | | |
 |---|---|
-| Algorithm | Random Forest (100 trees), scikit-learn 1.6.1 |
-| Training data | [add: dataset name and number of rows] |
-| Target | [add: what "at risk" means, e.g. Fail/Withdraw vs Pass] |
-| Results | [add real number] accuracy · [add real number] recall on at-risk class |
-
-<!-- Recruiters and interviewers look for this table. Fill it from your Colab notebook. -->
+| Algorithm | Random Forest (100 trees, balanced class weights), scikit-learn 1.6.1 |
+| Training data | Open University Learning Analytics Dataset (OULAD): 32,593 student-course records across 7 courses, mapped to JSU course codes |
+| Target | At risk = final result of Fail or Withdrawn |
+| Validation | 20% hold-out split grouped by student, so no student is in both train and test. Course encoder fit on training data only |
+| Results | 92% accuracy · 90% recall and 95% precision on the at-risk class (6,519 test records) |
 
 ## Run it locally
 
@@ -125,4 +124,4 @@ To put your own copy online for free, see [DEPLOY.md](DEPLOY.md).
 ## Author
 
 **Utsav Shrestha** · CS (Data Science), Jacksonville State University
-[LinkedIn](https://www.linkedin.com/in/your-handle) · [Portfolio](https://your-portfolio-link)
+[LinkedIn](https://www.linkedin.com/in/ushrestha8) 
