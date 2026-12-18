@@ -118,8 +118,10 @@ To put your own copy online for free, see [DEPLOY.md](DEPLOY.md).
 ## What I'd do next
 
 - Add authentication so only advisors can see student data
+- Retrain on only the first 4–6 weeks of data to measure true early-warning performance
 - Pull engagement data directly from the Canvas API instead of CSV upload
 - Show SHAP values for model-based explanations alongside the peer-benchmark reasons
+
 
 ## Author
 
